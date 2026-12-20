@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, map } from 'rxjs';
 import { Post } from '../models/post.model';
 
 const API_URL = 'http://localhost:4000/api';
@@ -18,7 +18,7 @@ export class PostService {
   }
 
   getAllPosts(): Observable<Post[]> {
-    return this.http.get<Post[]>(`${API_URL}/posts`);
+    return this.http.get<{ data: Post[] }>(`${API_URL}/posts`).pipe(map(res => res.data));
   }
 
   getPost(id: string): Observable<Post> {

@@ -71,7 +71,7 @@ exports.login = async (req, res) =>{
 
         res.json(success({
             token,
-            user: {id: user._id, email: user.email,name: user.name},
+            user: {_id: user._id, id: user._id, email: user.email, name: user.name},
         }));
     } catch (err) {
         res.status(401).json(fail(err.message));
